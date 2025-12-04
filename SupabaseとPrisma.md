@@ -6,6 +6,7 @@ Next.jsを用いたTypeScriptの開発の時などに使用するBaaS（Backend 
 # Supabase
 1ヶ月とかDBが動かないとPauseになる。
 画面から 「Resume project」ボタンを押して復活させた。
+新規登録などもできなかった。
 
 # Prismaとは
 ORMの***DBの管理や操作***に使います。TypeScriptのみの開発などでもよく使われます。
