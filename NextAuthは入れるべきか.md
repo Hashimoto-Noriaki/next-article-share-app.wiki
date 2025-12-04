@@ -1,0 +1,1 @@
+OAuth（Google/GitHubログイン）が必要になったらNextAuth検討
