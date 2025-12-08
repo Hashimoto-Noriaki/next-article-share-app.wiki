@@ -10,3 +10,9 @@ OAuth（Google/GitHubログイン）が必要になったらNextAuth検討
 |actions/auth.ts|signOut() に変更|
 |Cookie 管理|NextAuth が自動管理|
 
+```
+📝 TODO: NextAuth.js 導入
+- Google / GitHub ログイン追加
+- メール/パスワード認証は残す（Credentials Provider）
+- lib/jwt.ts は削除予定
+```
