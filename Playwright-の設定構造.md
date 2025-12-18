@@ -1,3 +1,8 @@
+# .gitignoreを忘れない
+
+https://github.com/Hashimoto-Noriaki/next-article-share-app/pull/132#issue-3743700545
+
+# Playwright の設定構造
 Playwright の defineConfig は大きく分けて 2種類の設定があります。
 
 ### ① ランナー全体の設定（テストの実行方法）
