@@ -15,8 +15,7 @@
 
 - [Next.jsのApp Routerを用いてテックブログの共有アプリを作成(現場での運用を見据えた技術構成と設計)](https://qiita.com/Hashimoto-Noriaki/items/caac04a808c8ec4b2a0d)
 
-## 技術構成
-
+# 技術構成
 - TypeScript
 - React
 - Next.js(AppRouter)
@@ -34,19 +33,20 @@
 - PlayWright
 - Docker(マルチステージビルド)
 - GitHubActions
-- Swagger
 - Prisma
+- Swagger
 - Supabase
 - ESLint Prettier
-- Vercel
+- cloudinary
+- nodemailer
+- Gmail SMTP
+- GCP(予定)
 
 ### 使用したAI
-
 - Claude Code
 - ChatGPT
 
-### 機能
-
+# 機能一覧
 - ユーザーの新規登録
 - ログイン
 - ログイン(GoogleとGitHub)
@@ -69,6 +69,7 @@
 - 検索
 - 通知
 - 画像アップロード
+
 
 ## サーバー起動
 
