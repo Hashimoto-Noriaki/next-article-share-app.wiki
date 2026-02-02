@@ -3,7 +3,7 @@
 <p>このドキュメントでは、React コンポーネントからカスタム Hooks を切り出す際の判断基準と配置ルールについてまとめています。</p>
 <hr>
 <h2>Hooks に切り出すポイント</h2>
-<h3>1. API呼び出し + 状態管理がある</h3>
+<h3>1. API呼び出し + 状態管理(useState)がある</h3>
 <pre><code class="language-tsx">// ❌ Before: コンポーネント内にロジックが混在
 const [isLoading, setIsLoading] = useState(false);
 const [isLiked, setIsLiked] = useState(initialLiked);
