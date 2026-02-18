@@ -9,15 +9,41 @@
 - external/ → I/O専用の外部接続層
 - shared/ → 共通UI・Provider
 
-データフロー
+### データフロー
 ```
 Server Template（prefetch）
   → HydrationBoundary
     → Container（Hookを呼ぶ）
       → Presenter（描画のみ）
 ```
-設計を壊さない仕組み
+### 設計を壊さない仕組み
 
 - ESLintカスタムルールでimport違反を即検知
 - DTOでAPIレスポンスを型保証
 - テストはファイルの隣に置く
+
+
+### 認証・ルーティング設計
+ルートグループで認証状態を分離 (guest) (authenticated) (neutral)
+レイアウトでアクセス制御・共通UIを一元管理
+metadataはページではなくレイアウト側に集約
+
+### TanStack Queryの使い方
+サーバーでprefetch → HydrationBoundaryでクライアントへ渡す
+サーバーとクライアントで同じQueryKeyを使い二重リクエストを防ぐ
+静的データはuseQueryに入れない（Server Componentで完結させる）
+invalidateQueriesは影響範囲を限定して精密に使う
+
+### Server Actionsの扱い
+Actionsはランダムなpage.tsxに書かず、features/◯◯/actions/に集約
+Client層（hooks）からのみ呼び出す（ESLintで強制）
+Actionは薄いラッパーに留める
+
+### 型安全性
+PageProps<'/path'> LayoutProps<'/path'> で型付きルートを使う
+pnpm typegen で型を再生成するフローをチームで統一
+
+### エラー・ローディング
+
+主要ルートに error.tsx と loading.tsx を必ず配置
+1つのエラーでアプリ全体が落ちないようにError Boundaryを分散させる
