@@ -47,3 +47,23 @@ pnpm typegen で型を再生成するフローをチームで統一
 
 主要ルートに error.tsx と loading.tsx を必ず配置
 1つのエラーでアプリ全体が落ちないようにError Boundaryを分散させる
+
+
+### メモ
+handlerのようなquery.server.tsは Server ActionやServer Componentから呼ばれる入口はなぜあるかというと、
+features/ が直接 repository/ を触らないようにするための中継役。
+
+- 問題1: ビジネスロジックがfeatures側に漏れる
+シリアライズ処理（toISOString()など）をどこに書くか迷ったとき、ArticlesPageTemplate に書いてしまいがちです。するとUIとロジックが混在します。
+- 問題2: 将来バックエンドを差し替えたときに影響範囲が広い
+GoやRustのAPIに移行するとき、features/ 側を全部修正することになります。
+
+handlerを挟むとこうなる
+```
+ArticlesPageTemplate
+  → listArticlesHandler   # ここだけ差し替えればいい
+    → articleRepository
+      → Prisma
+```
+features/ は「誰を呼ぶか」だけ知っていればよく、「どう実装されているか」を知らなくて済みます。
+
